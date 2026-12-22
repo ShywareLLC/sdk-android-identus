@@ -7,11 +7,11 @@ plugins {
 }
 
 group = "com.sayists.shyware"
-version = "0.1.0"
+version = "0.1.1"
 
 android {
     namespace = "com.sayists.shyware.identus"
-    compileSdk = 36
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
 
     defaultConfig {
         minSdk = 26
@@ -42,12 +42,12 @@ dependencies {
         exclude(group = "com.google.crypto.tink", module = "tink")
     }
     // The edge agent declares these runtime-only; the holder compiles against them.
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     implementation("app.cash.sqldelight:android-driver:2.0.1")
     implementation("app.cash.sqldelight:runtime:2.0.1")
     implementation("io.ktor:ktor-client-core:2.3.11")
-    implementation("org.bouncycastle:bcprov-jdk18on:1.80")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    implementation("org.bouncycastle:bcprov-jdk18on:1.87")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
 
     testImplementation("junit:junit:4.13.2")
 }
